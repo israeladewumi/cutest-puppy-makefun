@@ -211,7 +211,10 @@ class Canvas:
                 self.span(y, int(hits[i]), int(hits[i + 1]) + 1, colour, alpha)
 
     def soft_ellipse(self, cx, cy, rx, ry, colour, alpha):
-        layers = ((1.00, 0.30), (0.82, 0.34), (0.64, 0.36), (0.46, 0.40))
+        layers = (
+            (1.00, 0.16), (0.90, 0.17), (0.80, 0.18), (0.70, 0.19),
+            (0.60, 0.20), (0.50, 0.21), (0.40, 0.22),
+        )
         for (scale, share) in layers:
             layer_alpha = int(alpha * share)
             if layer_alpha > 0:
@@ -392,10 +395,10 @@ def paint_ears(canvas):
     canvas.rellipse(728, 472, 112, 198, -16, OUTLINE)
     canvas.rellipse(300, 470, 104, 190, 16, EAR_BROWN)
     canvas.rellipse(724, 470, 104, 190, -16, GINGER_DARK)
-    canvas.rellipse(318, 492, 58, 132, 16, INNER_EAR, 235)
-    canvas.rellipse(706, 492, 58, 132, -16, INNER_EAR, 235)
-    canvas.rellipse(300, 610, 84, 62, 16, GINGER_DARK, 90)
-    canvas.rellipse(724, 610, 84, 62, -16, EAR_BROWN, 90)
+    canvas.rellipse(322, 496, 62, 138, 16, INNER_EAR, 240)
+    canvas.rellipse(702, 496, 62, 138, -16, INNER_EAR, 240)
+    canvas.rellipse(300, 616, 86, 64, 16, GINGER_DARK, 120)
+    canvas.rellipse(724, 616, 86, 64, -16, EAR_BROWN, 120)
     fur_strokes(canvas, 302, 480, 72, 150, 26, GINGER_DARK, 77001, 52)
     fur_strokes(canvas, 722, 480, 72, 150, 26, EAR_BROWN, 77002, 52)
 
@@ -413,18 +416,18 @@ def paint_head(canvas):
     canvas.clipped_ellipse(660, 386, 96, 84, HEAD_CLIPS, GINGER_DARK, 70)
     canvas.soft_ellipse(430, 350, 190, 120, WHITE, 80)
     canvas.soft_ellipse(512, 660, 210, 70, CREAM_SHADE, 100)
-    fur_strokes(canvas, 330, 565, 70, 66, 16, CREAM_SHADE, 88001, 60)
-    fur_strokes(canvas, 694, 565, 70, 66, 16, CREAM_SHADE, 88002, 60)
+    fur_strokes(canvas, 330, 565, 70, 66, 10, CREAM_SHADE, 88001, 34)
+    fur_strokes(canvas, 694, 565, 70, 66, 10, CREAM_SHADE, 88002, 34)
 
 
 def paint_tuft(canvas):
-    canvas.capsule(512, 268, 496, 222, 21, OUTLINE)
-    canvas.capsule(512, 268, 530, 224, 21, OUTLINE)
-    canvas.capsule(512, 266, 512, 214, 23, OUTLINE)
-    canvas.capsule(512, 268, 498, 228, 15, CREAM)
-    canvas.capsule(512, 268, 528, 230, 15, CREAM)
-    canvas.capsule(512, 266, 512, 220, 17, CREAM)
-    canvas.capsule(512, 238, 512, 222, 8, GINGER, 200)
+    canvas.capsule(492, 262, 472, 230, 24, OUTLINE)
+    canvas.capsule(532, 262, 552, 230, 24, OUTLINE)
+    canvas.capsule(512, 260, 512, 222, 26, OUTLINE)
+    canvas.capsule(494, 262, 478, 236, 17, CREAM)
+    canvas.capsule(530, 262, 546, 236, 17, CREAM)
+    canvas.capsule(512, 260, 512, 230, 19, CREAM)
+    canvas.capsule(512, 244, 512, 232, 9, GINGER, 210)
 
 
 def paint_collar(canvas):
@@ -484,16 +487,17 @@ def paint_face(canvas):
 
 
 def paint_paw(canvas, cx, cy):
-    canvas.ellipse(cx, cy + 4, 58, 64, OUTLINE)
-    canvas.ellipse(cx, cy, 52, 58, CREAM)
-    canvas.soft_ellipse(cx, cy + 34, 44, 24, CREAM_SHADE, 90)
-    for toe_x in (cx - 20, cx, cx + 20):
-        canvas.capsule(toe_x, cy + 30, toe_x, cy + 48, 5.0, CREAM_SHADE)
-    canvas.ellipse(cx - 21, cy + 22, 9, 11, PAD)
-    canvas.ellipse(cx, cy + 16, 9, 11, PAD)
-    canvas.ellipse(cx + 21, cy + 22, 9, 11, PAD)
-    canvas.ellipse(cx, cy + 42, 21, 15, PAD)
-    canvas.ellipse(cx - 6, cy + 38, 6, 4, WHITE, 150)
+    canvas.soft_ellipse(cx, cy + 52, 58, 18, BLANKET_DARK, 170)
+    canvas.ellipse(cx, cy + 3, 60, 56, OUTLINE)
+    canvas.ellipse(cx, cy, 54, 50, CREAM)
+    canvas.soft_ellipse(cx, cy + 28, 46, 22, CREAM_SHADE, 110)
+    for toe_x in (cx - 19, cx, cx + 19):
+        canvas.capsule(toe_x, cy + 26, toe_x, cy + 42, 5.0, (222, 192, 152))
+    canvas.ellipse(cx - 21, cy + 18, 9, 11, PAD)
+    canvas.ellipse(cx, cy + 12, 9, 11, PAD)
+    canvas.ellipse(cx + 21, cy + 18, 9, 11, PAD)
+    canvas.ellipse(cx, cy + 37, 21, 14, PAD)
+    canvas.ellipse(cx - 6, cy + 33, 6, 4, WHITE, 150)
 
 
 def paint_decor(canvas):
@@ -569,8 +573,8 @@ def render():
     paint_collar(canvas)
     paint_face(canvas)
     paint_blanket(canvas)
-    paint_paw(canvas, 368, 816)
-    paint_paw(canvas, 656, 816)
+    paint_paw(canvas, 368, 808)
+    paint_paw(canvas, 656, 808)
     paint_decor(canvas)
     red, grn, blu = downscale(canvas)
     return encode_png(OUT_W, OUT_H, red, grn, blu)
