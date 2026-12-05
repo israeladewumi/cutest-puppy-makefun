@@ -427,7 +427,7 @@ def paint_tuft(canvas):
     canvas.capsule(494, 262, 478, 236, 17, CREAM)
     canvas.capsule(530, 262, 546, 236, 17, CREAM)
     canvas.capsule(512, 260, 512, 230, 19, CREAM)
-    canvas.capsule(512, 244, 512, 232, 9, GINGER, 210)
+    canvas.capsule(512, 248, 512, 234, 9, CREAM_SHADE, 170)
 
 
 def paint_collar(canvas):
